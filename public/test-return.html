@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Payment Return Page</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 480px; margin: 50px auto; padding: 20px; }
+    .box { background: #f4f4f4; padding: 16px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h2>Returned to Store</h2>
+  <div class="box" id="info">Reading query params...</div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const orderId = params.get('orderId') || 'N/A';
+    const paymentStatus = params.get('paymentStatus') || 'N/A';
+
+    document.getElementById('info').innerHTML = `
+      <p><strong>Order ID:</strong> ${orderId}</p>
+      <p><strong>Payment Status:</strong> ${paymentStatus}</p>
+    `;
+  </script>
+</body>
+</html>
